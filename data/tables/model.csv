@@ -1,0 +1,7 @@
+setting,value,unit,source,url,note
+walking speeds,see presets.csv,km/h,presets.csv,,One typical speed per walker from published studies
+steps avoided,highway=steps,OpenStreetMap tag,OpenStreetMap,https://wiki.openstreetmap.org/wiki/Tag:highway%3Dsteps,Steps with ramp:wheelchair or ramp:stroller stay open to that walker
+hills,6 exp(-3.5 |s + 0.05|) / 5.04,share of level speed,"Tobler W. Three presentations on geographical analysis and modeling. NCGIA Technical Report 93-1, 1993",https://escholarship.org/uc/item/05r820mz,"Capped at 1 (never faster than level ground, a modelling choice); slope over at least 20 m of each street, in the direction walked; bridges and tunnels level"
+traffic lights,20,seconds a signalled junction,"Rouphail N, Hummer J, Milazzo J, Allen P. FHWA-RD-98-107, 1998, section 4.2 (average delay r^2 / 2C, as ARRB Report 123)",https://www.fhwa.dot.gov/publications/research/safety/pedbike/98107/section4.cfm,"Assumed 90 s cycle with 30 s of walk and clearance, not Adelaide's timings; lights within 50 m are one junction, its zone 25 m"
+step-free kerbs,20,metres added to a crossing without lowered or flush kerbs tagged,Plotlay modelling choice,,So that a tagged ramp nearby is used
+steep,7.1,percent (1 in 14),"AS 1428.1-2009, clause 10.3",,Used only in the step-free not-steep run

@@ -1,0 +1,141 @@
+table Walkers
+	lineageTag: b81331bc-af6d-fc0b-28c2-0b30e08bc2fe
+
+	/// The streets and paths reached in 20 minutes, 25 m either side
+	measure 'Area reached' = SUM ( Walkers[area_km2] )
+		formatString: 0.00
+		lineageTag: 3e319bb7-b6a1-28c4-6c95-22503d2e6660
+
+	/// The area as a share of the young adult's
+	measure 'Share of the young adult' = DIVIDE ( [Area km2], CALCULATE ( SUM ( Walkers[area_km2] ), Walkers[id] = "young-adult" ) )
+		formatString: 0%
+		lineageTag: a867c1b7-ece9-11a5-c583-9e73e7ddcd26
+
+	/// Length of streets and paths reached
+	measure 'Streets km' = SUM ( Walkers[street_km] )
+		formatString: 0.0
+		lineageTag: 8db49756-628c-e4f2-77f6-e3358695ba69
+
+	measure 'Young adult area' = CALCULATE ( SUM ( Walkers[area_km2] ), Walkers[id] = "young-adult" )
+		formatString: 0.00
+		lineageTag: 08ab8132-19cf-62ac-2a35-499fac4c7d30
+
+	measure 'Wheelchair area' = CALCULATE ( SUM ( Walkers[area_km2] ), Walkers[id] = "wheelchair" )
+		formatString: 0.00
+		lineageTag: 1842bb11-8ae4-5250-1708-98fc717a61bf
+
+	column walker
+		dataType: string
+		lineageTag: 5045c303-8f80-5179-ae34-6cdc81b3cab7
+		summarizeBy: none
+		sourceColumn: walker
+
+		annotation SummarizationSetBy = Automatic
+
+	column short
+		dataType: string
+		lineageTag: f1cd6df6-308d-4f5d-9615-1291d7b08eb8
+		summarizeBy: none
+		sourceColumn: short
+
+		annotation SummarizationSetBy = Automatic
+
+	column id
+		dataType: string
+		lineageTag: c1546b96-c2d7-dc00-0451-9af156495cf9
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column kmh
+		dataType: double
+		formatString: 0.0
+		lineageTag: 2113aac7-1b86-4c6e-f665-7d395950e4a7
+		summarizeBy: none
+		sourceColumn: kmh
+
+		annotation SummarizationSetBy = Automatic
+
+	column walk_m
+		dataType: int64
+		formatString: #,0
+		lineageTag: db814309-f63c-c408-567a-9137f87bdac6
+		summarizeBy: none
+		sourceColumn: walk_m
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_km2
+		dataType: double
+		formatString: 0.00
+		lineageTag: d6fb8e3d-59ec-a124-d93d-3635cb9b2557
+		summarizeBy: none
+		sourceColumn: area_km2
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: f0840a55-06de-1767-751c-3cf06ce73b0b
+		summarizeBy: none
+		sourceColumn: share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column street_km
+		dataType: double
+		formatString: 0.0
+		lineageTag: dfcdcd94-f31d-6a6d-b5d9-a530b3ef1882
+		summarizeBy: none
+		sourceColumn: street_km
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_15_km2
+		dataType: double
+		formatString: 0.00
+		lineageTag: ba0ff472-e89f-2a3f-223a-15d20f9decad
+		summarizeBy: none
+		sourceColumn: area_15_km2
+
+		annotation SummarizationSetBy = Automatic
+
+	column times_15
+		dataType: double
+		formatString: 0.00
+		lineageTag: ce55cd14-3a52-237a-f83a-15fb03c9bd93
+		summarizeBy: none
+		sourceColumn: times_15
+
+		annotation SummarizationSetBy = Automatic
+
+	column avoids
+		dataType: string
+		lineageTag: 57ab7ca5-6b98-79da-c1e2-a8eb38050748
+		summarizeBy: none
+		sourceColumn: avoids
+
+		annotation SummarizationSetBy = Automatic
+
+	column source
+		dataType: string
+		lineageTag: 90fd863a-eb6b-6735-9e2c-523a86a6a12d
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Walkers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(GetFile("tables/walkers.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Promoted, {"walker", "short", "id", "kmh", "walk_m", "area_km2", "share_pct", "street_km", "area_15_km2", "times_15", "avoids", "source"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"walker", type text}, {"short", type text}, {"id", type text}, {"kmh", type number}, {"walk_m", Int64.Type}, {"area_km2", type number}, {"share_pct", type number}, {"street_km", type number}, {"area_15_km2", type number}, {"times_15", type number}, {"avoids", type text}, {"source", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

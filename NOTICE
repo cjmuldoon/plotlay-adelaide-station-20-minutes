@@ -1,0 +1,38 @@
+Same 20 minutes from Adelaide Railway Station: who gets where? Six walkers at typical speeds from published studies,
+20 minutes along the streets and paths from the station's main entrance on North Terrace.
+Copyright 2026 Craig Muldoon. Made with Plotlay (https://www.getplotlay.com).
+
+This repository contains code, data we made, and data from the sources below.
+
+CODE
+  The notebook, the scripts and the Power BI project (its Power Query, DAX and report files) are licensed under the
+  MIT licence (LICENSE).
+
+DATA (data/)
+  The tables, the catchment shapes and the ways and nodes in data/ are made from OpenStreetMap, which is under the Open
+  Database Licence, so data/ is licensed under the Open Database Licence 1.0 (LICENSE-DATA): if you publicly use a
+  database made from it, offer that database under the ODbL too. Please credit: "Same 20 minutes from Adelaide Railway
+  Station: Plotlay (getplotlay.com), from OpenStreetMap contributors".
+
+VISUALS (visuals/)
+  The map pictures and charts are Produced Works made from the data; they are licensed under Creative Commons
+  Attribution 4.0 International. Keep this credit with them: "Plotlay (getplotlay.com). Streets: (c) OpenStreetMap
+  contributors, ODbL. Slopes: Geoscience Australia 5 m LiDAR DEM via Mapterhorn, CC BY 4.0."
+
+UPSTREAM SOURCES AND CHANGES
+  OpenStreetMap: (c) OpenStreetMap contributors, Open Database Licence 1.0, https://www.openstreetmap.org/copyright.
+    Walkable ways (highway=footway, path, pedestrian, steps, residential and others, not foot=no or private) and the
+    kerb, crossing and traffic light nodes on them, from the Overpass API on 4 December 2026. Changes: tags kept that
+    routing reads.
+  Ground heights: (c) Commonwealth of Australia (Geoscience Australia), 5 m LiDAR Digital Elevation Model, Creative
+    Commons Attribution 4.0, via Mapterhorn (https://mapterhorn.com/attribution), read from Plotlay's copy of
+    Mapterhorn's Australian terrain tiles. Not copied here; scripts/terrain.py reads them again. Used for slopes (the not-steep
+    rule and Tobler's hiking function).
+  Walking speeds: figures from the published studies listed in data/tables/presets.csv (facts, cited, not copied text).
+  Hills and traffic lights: Tobler's hiking function (Tobler 1993) and the average wait at a signal r^2 / 2C
+    (FHWA-RD-98-107, 1998), cited in data/tables/model.csv (formulas, not copied text).
+
+POWER BI MAP CONTEXT
+  The Shape Map in powerbi/ draws context round the walks, generalised and cut to the map frame: suburbs and
+  localities with the water mesh blocks cut out (Australian Bureau of Statistics, ASGS Edition 3, Suburbs and
+  Localities 2021 and Mesh Blocks 2021, CC BY 4.0). Water is the map background showing where no land is drawn.

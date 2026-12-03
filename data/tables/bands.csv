@@ -1,0 +1,9 @@
+run,band_min,area_km2,street_km,share_pct
+base,5,0.26,12.1,6
+base,10,1.06,54.2,24.9
+base,15,2.43,126.9,57.1
+base,20,4.25,222.2,100
+hills_and_lights,5,0.19,8.8,5.5
+hills_and_lights,10,0.82,41.5,23.7
+hills_and_lights,15,1.93,101.7,56
+hills_and_lights,20,3.45,181.7,100

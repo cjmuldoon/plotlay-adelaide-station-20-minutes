@@ -1,0 +1,29 @@
+{
+ "walkers": {
+  "crossings": 2056,
+  "crossings_kerb_tagged": 678,
+  "crossings_kerb_pct": 33,
+  "street_km": 137.4,
+  "streets_sidewalk_pct": 57.5,
+  "steps": 195,
+  "steps_m": 1853,
+  "steps_with_ramp": 3,
+  "network_km": 344.59
+ },
+ "all_three": {
+  "crossings": 2056,
+  "crossings_kerb_tagged": 678,
+  "crossings_kerb_pct": 33,
+  "street_km": 137.4,
+  "streets_sidewalk_pct": 57.5,
+  "steps": 195,
+  "steps_m": 1853,
+  "steps_with_ramp": 3,
+  "network_km": 344.59,
+  "heights_pct": 94.6,
+  "traffic_lights": 112
+ },
+ "note": "OpenStreetMap tagging of steps, kerbs and crossings is incomplete: where a kerb or a step is not mapped, the walk assumes it is passable.",
+ "signal_note": "Each signalled junction passed adds the average wait r\u00b2 / 2C: 20 s by default, for an assumed 90 s cycle with 30 s of walk and clearance (not the city's own timings). A light is an OpenStreetMap node tagged highway=traffic_signals or crossing=traffic_signals on the way walked, or a crossing way tagged crossing=traffic_signals. Lights within 50 m of each other are one junction (OpenStreetMap tags each stop line and crossing), and passing through a junction costs one wait, crossing or not.",
+ "hills_note": "Hills slow walking by Tobler\u2019s hiking function on each street\u2019s slope in the direction walked, as a share of level-ground speed and never faster than level ground; slopes from a bare-earth ground model, bridges and tunnels taken as level."
+}

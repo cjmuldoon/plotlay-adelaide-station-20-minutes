@@ -1,0 +1,64 @@
+table Bands
+	lineageTag: 0a976d68-7406-40e3-a1cb-5400db830a5e
+
+	/// km² reached by the young adult within the minutes
+	measure 'Band area' = SUM ( Bands[area_km2] )
+		formatString: 0.00
+		lineageTag: 7bb009e5-395b-b76c-4040-157de45ca399
+
+	column run
+		dataType: string
+		lineageTag: 0433d8b3-c248-61e7-8484-f8082b8f2dc7
+		summarizeBy: none
+		sourceColumn: run
+
+		annotation SummarizationSetBy = Automatic
+
+	column band_min
+		dataType: int64
+		formatString: 0
+		lineageTag: 7390382d-31ef-ebad-f456-87cc9f351be2
+		summarizeBy: none
+		sourceColumn: band_min
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_km2
+		dataType: double
+		formatString: 0.00
+		lineageTag: e24f3fd1-e0c1-f328-f0de-854fed691bc5
+		summarizeBy: none
+		sourceColumn: area_km2
+
+		annotation SummarizationSetBy = Automatic
+
+	column street_km
+		dataType: double
+		formatString: 0.0
+		lineageTag: bce59bb3-9597-4b97-f744-86d590fbf9d5
+		summarizeBy: none
+		sourceColumn: street_km
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 80f7c6c6-a203-cc81-f646-f2f15e4fc637
+		summarizeBy: none
+		sourceColumn: share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Bands = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(GetFile("tables/bands.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Promoted, {"run", "band_min", "area_km2", "street_km", "share_pct"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"run", type text}, {"band_min", Int64.Type}, {"area_km2", type number}, {"street_km", type number}, {"share_pct", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

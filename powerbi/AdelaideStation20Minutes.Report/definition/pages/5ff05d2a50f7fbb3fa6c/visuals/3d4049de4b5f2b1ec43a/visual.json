@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "3d4049de4b5f2b1ec43a",
+  "position": {
+    "x": 40,
+    "y": 1020,
+    "z": 99,
+    "height": 58,
+    "width": 1840,
+    "tabOrder": 99
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Streets and paths: © OpenStreetMap contributors, ODbL 1.0 (4 December 2026). Slopes: Geoscience Australia 5 m LiDAR DEM via Mapterhorn, CC BY 4.0. Speeds: published studies (data/tables/presets.csv). Hills: Tobler 1993. Lights: FHWA-RD-98-107, 20 s assumed. Modelled from typical speeds, not measured: real people vary, and OpenStreetMap does not map every kerb or step. Made with Plotlay (getplotlay.com).",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#5b6573",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
