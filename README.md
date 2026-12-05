@@ -1,12 +1,12 @@
 # Same 20 minutes from Adelaide Railway Station: who gets where?
 
-Twenty minutes from the main entrance of Adelaide Railway Station on North Terrace, along the streets and paths, for six people walking (or wheeling) at typical speeds from published studies, and what steps, hills and traffic lights do to each walk. **Live version, with an interactive map:** [getplotlay.com/showcase/adelaide-station-20-minutes](https://www.getplotlay.com/showcase/adelaide-station-20-minutes/)
+Twenty minutes from the main entrance of Adelaide Railway Station on North Terrace, along the streets and paths, for five people walking (or wheeling) at typical speeds from published studies, and what steps, hills and traffic lights do to each walk. **Live version, with an interactive map:** [getplotlay.com/showcase/adelaide-station-20-minutes](https://www.getplotlay.com/showcase/adelaide-station-20-minutes/)
 
-![Same 20 minutes, six walkers](visuals/walkers_16x9.png)
+![Same 20 minutes, five walkers](visuals/walkers_16x9.png)
 
 A young adult at 4.9 km/h reaches **4.25 km²** of the city in 20 minutes, 1.75 times the 2.43 km² of 15 minutes. Someone in a manual wheelchair at 2.8 km/h, going round steps, reaches **1.36 km², 32%** of the young adult's.
 
-Then one setting at a time against that base: everyone avoiding steps takes 0.0% to 2.4% off the area, hills 6.3% to 9.1%, a 20 s wait at each signalled junction 10.1% to 12.9%, and all three together **17.5% to 20.3%**.
+Then one setting at a time against that base: everyone avoiding steps takes 0.0% to 2.2% off the area, hills 6.3% to 9.1%, a 20 s wait at each signalled junction 10.1% to 12.9%, and all three together **17.5% to 20.3%**.
 
 These are modelled reaches from typical speeds, not measured trips. Real people vary widely, and OpenStreetMap does not map every kerb, step or light.
 
@@ -14,14 +14,13 @@ These are modelled reaches from typical speeds, not measured trips. Real people 
 
 [![Open in Plotlay](https://img.shields.io/badge/Open_in-Plotlay-1d4f91)](https://app.plotlay.io/?example=adelaide-station-20-minutes&as=client)
 
-## Six walkers, 20 minutes
+## Five walkers, 20 minutes
 
 | Walker | km/h | Walk (m) | Area (km²) | Share of the young adult's | Streets and paths (km) | 15 minutes (km²) | 20 minutes as times 15 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Young adult (20 to 29) | 4.9 | 1,633 | 4.25 | 100% | 222 | 2.43 | 1.75 |
 | Older adult (70 to 79) | 4.3 | 1,433 | 3.27 | 77% | 173 | 1.84 | 1.78 |
 | Pushing a pram or stroller | 4.0 | 1,333 | 2.77 | 65% | 145 | 1.56 | 1.78 |
-| Late pregnancy (third trimester) | 3.6 | 1,200 | 2.32 | 55% | 122 | 1.30 | 1.79 |
 | Older adult (80 and over) | 3.4 | 1,133 | 2.05 | 48% | 108 | 1.15 | 1.78 |
 | Manual wheelchair | 2.8 | 933 | 1.36 | 32% | 71 | 0.71 | 1.91 |
 
@@ -47,7 +46,6 @@ Each setting against the base (walkers on foot take steps, the pram and the whee
 | Young adult | 4.25 | 4.19 (1.4%) | 3.96 (6.7%) | 3.70 (12.9%) | 3.39 (20.3%) |
 | Older adult 70s | 3.27 | 3.23 (1.2%) | 3.06 (6.3%) | 2.92 (10.7%) | 2.66 (18.6%) |
 | Pram | 2.77 | 2.77 (0.0%) | 2.58 (6.9%) | 2.44 (12.0%) | 2.28 (17.7%) |
-| Late pregnancy | 2.32 | 2.26 (2.4%) | 2.15 (7.3%) | 2.06 (11.0%) | 1.88 (19.0%) |
 | Older adult 80+ | 2.05 | 2.01 (2.2%) | 1.91 (7.0%) | 1.84 (10.1%) | 1.69 (17.5%) |
 | Wheelchair | 1.36 | 1.36 (0.0%) | 1.24 (9.1%) | 1.22 (10.1%) | 1.11 (18.1%) |
 
@@ -87,7 +85,6 @@ Within the young adult's walk, as the crow flies: **33%** of 2,056 crossings hav
 | Older adult (80 and over) | 3.4 | Bohannon RW, Williams Andrews A. Normal walking speed: a descriptive meta-analysis. Physiotherapy 2011; 97(3): 182-189 (comfortable speed, ages 80 to 99: men 0.97 m/s, women 0.94 m/s (mean 0.955 m/s)) |
 | Young child holding an adult’s hand | 4.4 | Gates TJ, Noyce DA, Bill AR, Van Ee N. Recommended walking speeds for timing of pedestrian clearance intervals based on characteristics of the pedestrian population. Transportation Research Record 2006; 1982: 38-47 (Table 3, child with an adult: 3.99 ft/s (1.22 m/s), measured at street crossings) |
 | Pushing a pram or stroller | 4.0 | Zhang Y, Yao M, Chen X, Yang H, Fan G. Towards sustainable and inclusive transit environments: quantifying pedestrian accessibility efficiency and equity for temporarily mobility-impaired pedestrians. Sustainability 2026; 18(12): 6123 (median speed pushing a stroller, 1.10 m/s, on real routes of 400 to 730 m) |
-| Late pregnancy (third trimester) | 3.6 | Bertuit J, Feipel V, Rooze M, et al. Pelvic belts and pregnancy-related pelvic girdle pain: influence on temporal and spatial gait parameters. International Biomechanics 2018; 5(1): 104-112 (Table 2, preferred speed, healthy pregnant women at about 33 weeks: 0.99 m/s) |
 | Manual wheelchair | 2.8 | Tolerico ML, Ding D, Cooper RA, et al. Assessing mobility characteristics and activity levels of manual wheelchair users. Journal of Rehabilitation Research and Development 2007; 44(4): 561-572 (mean speed over everyday travel, 52 manual wheelchair users: 0.79 m/s) |
 | Walking frame | 2.3 | Fitzpatrick K, Turner S, Brewer M, et al. Improving Pedestrian Safety at Unsignalized Crossings. NCHRP Report 562, Transportation Research Board, 2006 (also TCRP Report 112) (Table 4, users of a walker: 2.07 ft/s (0.63 m/s), from Dewar (2002)) |
 
@@ -96,9 +93,9 @@ Hills: Tobler W. Three presentations on geographical analysis and modeling. NCGI
 ## What is here
 
 - `data/tables/walkers.csv`, `settings.csv`, `bands.csv`, `avoiding.csv`, `coverage.json`, `presets.csv`, `model.csv`
-- `data/geometry/catchments.geojson`: every run's areas (`run`: base, base15, stairs_off, hills, lights, all_three, bands, bands_slowed, steep, steps_allowed, lights_10, lights_30); `walkers.topojson`: the six walkers at 20 minutes
+- `data/geometry/catchments.geojson`: every run's areas (`run`: base, base15, stairs_off, hills, lights, all_three, bands, bands_slowed, steep, steps_allowed, lights_10, lights_30); `walkers.topojson`: the five walkers at 20 minutes
 - `data/osm/walkways.geojson`, `data/osm/nodes.geojson`: the OpenStreetMap ways, and the crossing, kerb and traffic light nodes, the walks used
-- `python/adelaide_station_20_minutes.ipynb`: the tables, a chart, the map, and a check of the walks with its own shortest paths over the same ways, hills and lights included (largest difference 0.05 km of streets over 30 runs)
+- `python/adelaide_station_20_minutes.ipynb`: the tables, a chart, the map, and a check of the walks with its own shortest paths over the same ways, hills and lights included (largest difference 0.05 km of streets over 25 runs)
 - `powerbi/`: a Power BI project (open `AdelaideStation20Minutes.pbip` in Power BI Desktop; see `powerbi/OPEN-ME.md`)
 - `scripts/terrain.py`: reads the ground heights again from Plotlay's terrain tiles
 - `visuals/`: the map pictures and charts, made in Plotlay
