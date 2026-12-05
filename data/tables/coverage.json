@@ -7,7 +7,7 @@
   "streets_sidewalk_pct": 57.5,
   "steps": 195,
   "steps_m": 1853,
-  "steps_with_ramp": 3,
+  "steps_with_ramp": 0,
   "network_km": 344.59
  },
  "all_three": {
@@ -18,7 +18,7 @@
   "streets_sidewalk_pct": 57.5,
   "steps": 195,
   "steps_m": 1853,
-  "steps_with_ramp": 3,
+  "steps_with_ramp": 0,
   "network_km": 344.59,
   "heights_pct": 94.6,
   "traffic_lights": 112

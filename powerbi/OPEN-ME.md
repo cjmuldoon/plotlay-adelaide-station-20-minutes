@@ -25,15 +25,15 @@ After **Refresh**:
 
 | Page | Card | Should read |
 |---|---|---|
-| Five walkers | Young adult, km² | 4.25 |
-| Five walkers | Wheelchair, km² | 1.36 |
+| Four walkers | Young adult, km² | 4.25 |
+| Four walkers | Wheelchair, km² | 1.36 |
 | Steps, hills and lights | Young adult, all three, km² | 3.39 |
 
-On **Five walkers**, the young adult tops the bar chart and the manual wheelchair is last.
+On **Four walkers**, the young adult tops the bar chart and the manual wheelchair is last.
 
 ## The map
 
-- **Shape Map** (Five walkers page). The custom map is saved inside the report, a copy of `data/geometry/walkers.topojson` keyed by walker, so the walks draw on open, shaded by area. The walks overlap (each slower walker's sits inside the faster ones'); the map draws the largest first. The saved file also carries context: ABS suburbs round the station in a pale ground tone, with the River Torrens as the map's pale blue background.
+- **Shape Map** (Four walkers page). The custom map is saved inside the report, a copy of `data/geometry/walkers.topojson` keyed by walker, so the walks draw on open, shaded by area. The walks overlap (each slower walker's sits inside the faster ones'); the map draws the largest first. The saved file also carries context: ABS suburbs round the station in a pale ground tone, with the River Torrens as the map's pale blue background.
 - If the map shows the United States instead: select the map, **Format visual**, **Visual**, **Map settings**, **Map type: Custom map**, **Add map type**, and choose `..\data\geometry\walkers.topojson`. If the Shape Map is not in the Visualizations pane, turn it on in **File, Options and settings, Options, Preview features, Shape map visual** and restart Desktop.
 - If the Shape Map comes up empty after opening, drag the fields back: Location `Walkers[walker]`, Color saturation `[Area reached]`.
 
